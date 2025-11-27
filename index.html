@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestoría Mendoza y Asociados</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* 🔵 MENÚ SUPERIOR */
+        header {
+            background: #002f6c;
+            color: white;
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 26px;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ⭐ CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 900px;
+            margin: 140px auto 40px; /* leave space for fixed header and preview */
+            padding: 20px;
+        }
+
+        /* 🔽 PANEL PREMIUM */
+        .panel {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 0;
+            width: 100%;
+            margin: 15px 0;
+            box-shadow: none;
+            display: block;
+            cursor: default;
+        }
+
+        .panel-btn {
+            width: 100%;
+            text-align: left;
+            background: #014aad;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 18px;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            transition: background .3s;
+        }
+        .panel-btn:hover {
+            background: #013b88;
+        }
+
+        .panel-content {
+            display: none;
+            padding: 20px;
+            animation: fade .3s ease-in-out;
+        }
+
+        .panel-content.show {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* 📊 TABLAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            text-align: left;
+            padding: 10px;
+            background: #e2e8f0;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* 🟢 BOTÓN WHATSAPP */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            padding: 14px 20px;
+            font-size: 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+
+        /* ⚫ FOOTER */
+        footer {
+            margin-top: 50px;
+            background: #002f6c;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        /* Preview box styles */
+        #previewBox { display:none; margin:20px auto; max-width:900px; border:2px solid #014aad; border-radius:10px; overflow:hidden; height:600px; }
+        #previewFrame { width:100%; height:100%; border:none; }
+
+        /* small adjustments for header content */
+        .header-left { display:flex; align-items:center; gap:15px; }
+        .logo { width:45px; height:45px; background:white; color:#002f6c; display:flex; justify-content:center; align-items:center; font-size:22px; font-weight:700; border-radius:6px; }
+        .title-block { display:flex; flex-direction:column; }
+        .title-block h1 { margin:0; }
+        .title-block p { margin:4px 0 0 0; font-size:14px; font-weight:300; color:#e6eefc; }
+
+    </style>
+
+</head>
+<body>
+
+<!-- 🔵 MENÚ SUPERIOR -->
+<header>
+    <div class="header-left">
+        <div class="logo">GM</div>
+        <div class="title-block">
+            <h1>Gestoría Mendoza y asociados</h1>
+            <!-- ADDED: datetime element to prevent null errors -->
+            <p id="datetime" style="font-size:13px; margin-top:4px; opacity:0.95;">&nbsp;</p>
+        </div>
+    </div>
+</header>
+
+<!-- 🔵 BOTÓN DE VISTA PREVIA -->
+<div style="text-align:center; margin-top:20px;">
+    <a href="#" onclick="previewPage(); return false;" style="background:#014aad; color:white; padding:12px 20px; border-radius:8px; text-decoration:none; font-size:18px; font-weight:600; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+        👁️ Vista previa
+    </a>
+</div>
+
+<!-- 🔵 ÁREA DE PREVISUALIZACIÓN -->
+<div id="previewBox">
+    <iframe id="previewFrame"></iframe>
+</div>
+
+<script>
+// Preview function (loads current HTML into iframe)
+function previewPage() {
+    const preview = document.getElementById('previewBox');
+    const frame = document.getElementById('previewFrame');
+    // Build a cleaned HTML snapshot to avoid recursive iframes nesting the preview
+    const docClone = document.documentElement.cloneNode(true);
+    // Remove previewBox content inside clone if present to avoid recursion
+    const previewInClone = docClone.querySelector('#previewBox');
+    if(previewInClone) previewInClone.parentNode.removeChild(previewInClone);
+    const html = '<!doctype html>' + docClone.outerHTML;
+    frame.srcdoc = html;
+    preview.style.display = 'block';
+}
+</script>
+
+<!-- ⭐ CONTENIDO PRINCIPAL -->
+<div class="container">
+
+    <!-- CATEGORÍA 💼 HACIENDA -->
+    <div class="panel">
+        <button class="panel-btn" onclick="togglePanel('hacienda')">💼 HACIENDA</button>
+        <div class="panel-content" id="hacienda">
+            <table>
+                <tr><td>📄 Constancia de situación fiscal</td><td>$200.00</td></tr>
+                <tr><td>📑 Opinión de cumplimiento</td><td>$250.00</td></tr>
+                <tr><td>🏠 Cambio de domicilio fiscal</td><td>$450.00</td></tr>
+                <tr><td>🔐 Activación de RFC</td><td>$450.00</td></tr>
+                <tr><td>🔄 Cambio/Reanudar actividades en RFC</td><td>$450.00</td></tr>
+                <tr><td>✉️ Generar contraseña con correo</td><td>$250.00</td></tr>
+                <tr><td>🔏 Generar contraseña sin correo</td><td>$500.00</td></tr>
+                <tr><td>🧮 Declaración de impuestos por año</td><td>$200.00</td></tr>
+                <tr><td>👤 Citas personas físicas</td><td>$200.00</td></tr>
+                <tr><td>🏢 Citas personas morales</td><td>$500.00</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- CATEGORÍA 🏥 IMSS -->
+    <div class="panel">
+        <button class="panel-btn" onclick="togglePanel('imss')">🏥 IMSS</button>
+        <div class="panel-content" id="imss">
+            <table>
+                <tr><td>🪪 Número de seguro social</td><td>$80.00</td></tr>
+                <tr><td>📆 Semanas cotizadas</td><td>$80.00</td></tr>
+                <tr><td>📝 Carta de no derechohabiente</td><td>$80.00</td></tr>
+                <tr><td>🔄 Unificación de números de seguro social</td><td>$3200.00</td></tr>
+                <tr><td>🛠️ Corrección de datos en IMSS</td><td>$3200.00</td></tr>
+                <tr><td>🖨️ Reimpresión de cartilla</td><td>$150.00</td></tr>
+                <tr><td>📄 Carta de vigencia de derechos</td><td>$150.00</td></tr>
+                <tr><td>🏥 Alta en Clínica o UMF</td><td>$150.00</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- CATEGORÍA 🧾 INFONAVIT -->
+    <div class="panel">
+        <button class="panel-btn" onclick="togglePanel('infonavit')">🧾 INFONAVIT</button>
+        <div class="panel-content" id="infonavit">
+            <table>
+                <tr><td>🧑‍💻 Creación de cuenta INFONAVIT</td><td>$250.00</td></tr>
+                <tr><td>🔄 Reseteo de cuenta INFONAVIT</td><td>$250.00</td></tr>
+                <tr><td>📊 Precalificación MEJORAVIT</td><td>$250.00</td></tr>
+                <tr><td>📈 Checar puntos INFONAVIT</td><td>$200.00</td></tr>
+                <tr><td>📃 Estado de cuenta INFONAVIT</td><td>$350.00</td></tr>
+                <tr><td>✏️ Corregir RFC en portal INFONAVIT</td><td>$450.00</td></tr>
+                <tr><td>🛠️ Corregir CURP en portal INFONAVIT</td><td>$450.00</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- CATEGORÍA 📅 CITAS -->
+    <div class="panel">
+        <button class="panel-btn" onclick="togglePanel('citas')">📅 CITAS</button>
+        <div class="panel-content" id="citas">
+            <table>
+                <tr><td>🧾 Cita SAT</td><td>$200.00</td></tr>
+                <tr><td>🏥 Cita IMSS</td><td>$200.00</td></tr>
+                <tr><td>💼 Cita FONACOT</td><td>$250.00</td></tr>
+                <tr><td>🏠 Cita INFONAVIT</td><td>$250.00</td></tr>
+                <tr><td>🪪 Cita INE</td><td>$200.00</td></tr>
+                <tr><td>🌎 Cita pasaporte mexicano</td><td>$200.00</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- CATEGORÍA 🏛️ REGISTRO CIVIL -->
+    <div class="panel">
+        <button class="panel-btn" onclick="togglePanel('registro')">🏛️ REGISTRO CIVIL</button>
+        <div class="panel-content" id="registro">
+            <table>
+                <tr><td>📜 Acta de nacimiento digital</td><td>$150.00</td></tr>
+                <tr><td>📜 Acta de matrimonio digital</td><td>$150.00</td></tr>
+                <tr><td>📜 Acta de defunción digital</td><td>$150.00</td></tr>
+                <tr><td>📜 Acta de divorcio digital</td><td>$150.00</td></tr>
+                <tr><td>📚 Búsqueda de actas en libros</td><td>Precio varía</td></tr>
+                <tr><td>🗄️ Digitalización de actas</td><td>Precio varía</td></tr>
+                <tr><td>✏️ Corrección de actas</td><td>Precio varía</td></tr>
+                <tr><td>🌐 Traducción de actas</td><td>Precio varía</td></tr>
+                <tr><td>📑 Apostillado de actas</td><td>Precio varía</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- CATEGORÍA 🟢 RENAPO -->
+    <div class="panel">
+        <button class="panel-btn" onclick="togglePanel('renapo')">🟢 RENAPO</button>
+        <div class="panel-content" id="renapo">
+            <table>
+                <tr><td>📄 Consulta CURP</td><td>$35.00</td></tr>
+                <tr><td>📝 Corrección de CURP</td><td>Precio varía</td></tr>
+                <tr><td>🔗 Asociación y/o unificación de CURP</td><td>Precio varía</td></tr>
+                <tr><td>⚰️ Dar de baja CURP por defunción</td><td>Precio varía</td></tr>
+                <tr><td>📜 Certificación de la CURP</td><td>Precio varía</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- CATEGORÍA 🧰 OTROS -->
+    <div class="panel">
+        <button class="panel-btn" onclick="togglePanel('otros')">🧰 OTROS TRÁMITES</button>
+        <div class="panel-content" id="otros">
+            <table>
+                <tr><td>📝 Carta de antecedentes no penales federal</td><td>$400.00</td></tr>
+                <tr><td>🎓 Comprobante de estudios para trabajar</td><td>$850.00</td></tr>
+                <tr><td>📄 Curriculum vitae</td><td>$150.00</td></tr>
+                <tr><td>📱 Liberación de teléfonos vía IMEI</td><td>Precio varía</td></tr>
+                <tr><td>🏍  Refacturas de autos y motos</td><td>$1700.00</td></tr>
+                <tr><td>🚗 Copia de títulos americanos</td><td>$3200.00</td></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- 🟢 BOTÓN WHATSAPP -->
+<a class="whatsapp-btn" href="https://wa.me/526413263077" target="_blank">
+    💬 WhatsApp
+</a>
+
+<!-- ⚫ FOOTER -->
+<footer>
+    <p>Lunes a Sábado | 07:00 AM - 09:00 PM</p>
+    <p>Gestoría Mendoza y asociados © 2025</p>
+</footer>
+
+<script>
+    // Properly implemented togglePanel to avoid ReferenceError
+    function togglePanel(id) {
+        const panel = document.getElementById(id);
+        if (!panel) return; // fail-safe if id doesn't exist
+
+        // If panel is hidden or has no explicit display style, show it; otherwise hide it
+        const isHidden = window.getComputedStyle(panel).display === 'none';
+        if (isHidden) {
+            panel.classList.add('show');
+            panel.style.display = 'block';
+        } else {
+            panel.classList.remove('show');
+            panel.style.display = 'none';
+        }
+    }
+</script>
+
+<script>
+function updateDateTime(){
+  const now=new Date();
+  const options={dateStyle:'full', timeStyle:'medium'};
+  const el = document.getElementById('datetime');
+  if (el) {
+    el.textContent = now.toLocaleString('es-MX',options);
+  }
+}
+setInterval(updateDateTime,1000);
+updateDateTime();
+</script>
+
+</body>
+</html>
